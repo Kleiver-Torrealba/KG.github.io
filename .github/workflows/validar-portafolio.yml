@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   navegador:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v6
@@ -22,6 +22,10 @@ jobs:
           npm install --prefix "$test_dir" playwright@1.56.1 axe-core@4.10.3
           "$test_dir/node_modules/.bin/playwright" install chromium
           python3 -m http.server 4173 --bind 127.0.0.1 --directory "$test_dir/www" &
+          for attempt in {1..25}; do
+            if curl -fsS http://127.0.0.1:4173/KG.github.io/ >/dev/null; then break; fi
+            sleep 1
+          done
           export NODE_PATH="$test_dir/node_modules"
           node <<'NODE'
           const assert = require('node:assert/strict');
