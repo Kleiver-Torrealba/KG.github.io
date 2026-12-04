@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portafolio de Kleiver Torrealba. Explora sus proyectos web y maquetas.">
+  <meta name="theme-color" content="#f5f3eb">
+  <title>Kleiver Torrealba · Portafolio web</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f3eb;
+      --ink: #22271f;
+      --muted: #4d5548;
+      --line: #cbd0c0;
+      --green: #d8e752;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.55 system-ui, sans-serif;
+    }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid #34652d; outline-offset: 5px; }
+    .wrap { width: min(69rem, calc(100% - 3rem)); margin-inline: auto; }
+    .bar, .footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem 2rem;
+      padding-block: 1.2rem;
+      font-weight: 650;
+    }
+    .bar { border-bottom: 1px solid var(--line); }
+    .bar a, .footer a { text-underline-offset: .25em; }
+    .hero { padding-block: clamp(3.5rem, 10vw, 8rem); }
+    .hero h1, h2, .project h3 { margin: 0; font-family: Georgia, serif; font-weight: 400; }
+    .hero h1 { font-size: clamp(3.2rem, 10.5vw, 8rem); line-height: .94; letter-spacing: -.065em; }
+    .hero p { max-width: 34rem; color: var(--muted); margin: 1.5rem 0; font-size: clamp(1.08rem, 2vw, 1.25rem); }
+    .button {
+      display: inline-block;
+      padding: .65rem 1.1rem;
+      border: 1px solid var(--ink);
+      border-radius: 2rem;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .button:hover { background: var(--green); color: var(--ink); }
+    #proyectos { padding-block: 1.65rem clamp(3rem, 8vw, 6rem); border-top: 1px solid var(--line); }
+    h2 { margin-bottom: 1.3rem; font-size: clamp(2.3rem, 5.5vw, 3.5rem); letter-spacing: -.045em; }
+    .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); gap: 1.5rem; }
+    .project { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); overflow: hidden; border: 1px solid var(--line); border-radius: 1rem; background: #fbfaf5; }
+    .project-cover {
+      display: grid;
+      min-height: 15rem;
+      place-items: center;
+      padding: 1.5rem;
+      background: var(--green);
+      text-align: center;
+      font: italic clamp(2.15rem, 5.2vw, 4.5rem)/.88 Georgia, serif;
+      letter-spacing: -.08em;
+    }
+    .project-copy { align-self: center; padding: clamp(1.35rem, 4.8vw, 3rem); }
+    .project-copy p { margin: .55rem 0 0; color: var(--muted); }
+    .project-copy .type { margin: 0 0 .4rem; font-size: .82rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+    .project h3 { font-size: clamp(1.75rem, 3.7vw, 2.75rem); letter-spacing: -.045em; }
+    .footer { border-top: 1px solid var(--line); }
+    @media (max-width: 36rem) {
+      .wrap { width: calc(100% - 2rem); }
+      .project { grid-template-columns: 1fr; }
+      .project-cover { min-height: 11rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap bar">
+    <strong>Portafolio web</strong>
+    <nav aria-label="Navegación principal">
+      <a href="#proyectos">Proyectos</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="nombre">
+      <h1 id="nombre">Kleiver<br>Torrealba</h1>
+      <p>Aquí reúno las páginas web que voy creando, desde mis primeras maquetas hasta mis próximos proyectos.</p>
+      <a class="button" href="#proyectos">Ver proyectos</a>
+    </section>
+
+    <section id="proyectos" aria-labelledby="titulo-proyectos">
+      <h2 id="titulo-proyectos">Proyectos</h2>
+      <div class="projects">
+        <article class="project">
+          <div class="project-cover" aria-hidden="true">Burger<br>Studio</div>
+          <div class="project-copy">
+            <p class="type">Maqueta</p>
+            <h3>BurgerStudio</h3>
+            <p>Mi primera página web, una maqueta de tienda para una hamburguesería.</p>
+            <p>Demostración pendiente de publicación.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>Kleiver Torrealba</span>
+    <a href="https://github.com/Kleiver-Torrealba">GitHub</a>
+  </footer>
+</body>
+</html>
