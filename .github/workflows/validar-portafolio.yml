@@ -1,0 +1,89 @@
+name: Revisar portafolio en Chromium
+on:
+  push:
+    branches: [redisenio-portafolio]
+    paths: ['.github/workflows/validar-portafolio.yml']
+permissions:
+  contents: read
+jobs:
+  navegador:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Comprobar móvil, accesibilidad y rutas
+        shell: bash
+        run: |
+          test_dir="$RUNNER_TEMP/portfolio-check"
+          mkdir -p "$test_dir/www"
+          ln -s "$GITHUB_WORKSPACE" "$test_dir/www/KG.github.io"
+          npm install --prefix "$test_dir" playwright@1.56.1 axe-core@4.10.3
+          "$test_dir/node_modules/.bin/playwright" install chromium
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory "$test_dir/www" &
+          export NODE_PATH="$test_dir/node_modules"
+          node <<'NODE'
+          const assert = require('node:assert/strict');
+          const { chromium } = require('playwright');
+          const axe = require('axe-core');
+          const address = 'http://127.0.0.1:4173/KG.github.io/';
+          (async function () {
+            const browser = await chromium.launch();
+            try {
+              for (const width of [320, 375, 390, 767, 768, 1024, 1440]) {
+                const page = await browser.newPage({ viewport: { width, height: 900 } });
+                try {
+                  const failed = [];
+                  page.on('requestfailed', request => {
+                    if (request.url().startsWith(address)) failed.push(request.url());
+                  });
+                  page.on('response', response => {
+                    if (response.url().startsWith(address) && response.status() >= 400) failed.push(response.url());
+                  });
+                  assert.equal((await page.goto(address)).status(), 200);
+                  const geometry = await page.evaluate(async () => {
+                    const images = Array.from(document.images);
+                    await Promise.all(images.map(image => {
+                      image.loading = 'eager';
+                      return image.decode();
+                    }));
+                    return {
+                      scrollWidth: document.documentElement.scrollWidth,
+                      visibleLinks: Array.from(document.querySelectorAll('a:not(.skip-link)'), link => {
+                        const { width, height } = link.getBoundingClientRect();
+                        return { width, height, text: link.textContent.trim() };
+                      })
+                    };
+                  });
+                  assert.ok(geometry.scrollWidth <= width, 'Horizontal overflow at ' + width);
+                  for (const link of geometry.visibleLinks) {
+                    assert.ok(link.width >= 44 && link.height >= 44, link.text + ' has a small target');
+                  }
+                  await page.keyboard.press('Tab');
+                  assert.equal(await page.evaluate(() => document.activeElement.textContent.trim()), 'Saltar al contenido');
+                  await page.keyboard.press('Enter');
+                  assert.equal(await page.evaluate(() => document.activeElement.id), 'contenido');
+                  if (width === 320 || width === 1440) {
+                    await page.evaluate(axe.source);
+                    const result = await page.evaluate(() => window.axe.run({
+                      runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] }
+                    }));
+                    assert.deepEqual(result.violations.map(violation => ({
+                      rule: violation.id, nodes: violation.nodes.map(node => node.target)
+                    })), []);
+                  }
+                  await page.getByRole('link', { name: 'Ver BurgerStudio' }).click();
+                  await page.waitForURL(address + 'burgerstudio/');
+                  assert.match(await page.title(), /Burger Studio/);
+                  assert.deepEqual(failed, []);
+                  console.log('OK: ' + width + ' px');
+                } finally {
+                  await page.close();
+                }
+              }
+            } finally {
+              await browser.close();
+            }
+          })().catch(error => { console.error(error); process.exitCode = 1; });
+          NODE
