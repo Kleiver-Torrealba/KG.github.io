@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es-VE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070404">
+  <meta name="description" content="Burger Studio. Plantilla web de comida rápida con menú interactivo, carrito y pedido por WhatsApp.">
+  <meta property="og:title" content="Burger Studio | Plantilla de Restaurante">
+  <meta property="og:description" content="Maqueta web para hamburguesería con menú interactivo, horarios y carrito por WhatsApp.">
+  <meta property="og:type" content="website">
+  <title>Burger Studio | Plantilla de Restaurante</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="shop/dialog.css">
+  <script defer src="shop/catalog.js"></script>
+  <script defer src="shop/order.js"></script>
+  <script defer src="shop/interface.js"></script>
+  <script defer src="sections.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <header class="header" id="site-header">
+    <div class="shell header-inner">
+      <a href="#inicio" class="brand" aria-label="Burger Studio, inicio">
+        <span>Burger<span class="brand-accent">Studio</span></span>
+        <span class="brand-sub">Modelo Demo</span>
+      </a>
+
+      <nav class="nav order-3 w-full wide:order-none wide:w-auto" aria-label="Navegación principal">
+        <a href="#inicio" aria-current="page">Inicio</a>
+        <a href="#antojos">Menú</a>
+        <a href="#ubicacion">Ubicación</a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-icon-link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de ejemplo">
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="size-5 fill-none stroke-current" stroke-width="1.8">
+            <rect x="3" y="3" width="18" height="18" rx="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1" class="fill-current stroke-none"/>
+          </svg>
+        </a>
+        <a id="whatsapp" class="cta-pill" href="https://api.whatsapp.com/send?phone=000000000000" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4 fill-current"><path d="M12 2a9.8 9.8 0 0 0-8.5 14.7L2 22l5.5-1.4A9.9 9.9 0 1 0 12 2Zm0 1.8a8.1 8.1 0 1 1-4.2 15l-.3-.2-3 .8.8-2.9-.2-.3A8.1 8.1 0 0 1 12 3.8Zm-3.4 3c-.5 0-1.4.6-1.4 2 0 1.7 1.3 3.5 3 5 1.8 1.6 4 2.7 5.4 2.5.8-.1 1.6-.7 1.8-1.5l.1-.8-2.6-1.3-.9 1.2c-.2.2-.4.2-.7.1a8.3 8.3 0 0 1-3.7-3.3c-.2-.3-.1-.5.1-.7l.6-.8c.1-.2.1-.4 0-.6l-.9-2c-.2-.4-.5-.4-.8-.4Z"/></svg>
+          <span>WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section id="inicio" class="cover" aria-labelledby="hero-title">
+      <div class="shell cover-grid">
+        <div class="hero-copy">
+          <p class="kicker">Ciudad Ejemplo · Zona Centro · Fresco al momento</p>
+          <h1 id="hero-title">
+            Hamburguesas
+            <span class="inline-burger" aria-hidden="true">
+              <img src="assets/portada-doble.png" alt="">
+            </span>
+            frescas<br>
+            hechas <span class="text-amber">para cualquier</span><br>
+            antojo
+          </h1>
+          <p class="tagline">Preparadas con ingredientes frescos, carne jugosa a la plancha y pan suave. Cada bocado combina sabor casero y salsas especiales que te harán volver.</p>
+
+          <div class="hero-actions">
+            <a class="btn-primary" href="https://api.whatsapp.com/send?phone=000000000000" target="_blank" rel="noopener noreferrer">
+              <span>Escríbenos</span>
+              <img src="assets/portada-doble.png" alt="" class="size-6 object-contain" aria-hidden="true">
+            </a>
+            <a class="btn-secondary" href="#antojos">
+              <span>Ver nuestro menú</span>
+              <svg aria-hidden="true" viewBox="0 0 20 20" class="size-4 fill-current"><path fill-rule="evenodd" d="M3 5.25a.75.75 0 0 1 .75-.75h12.5a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 5.25Zm0 4.75A.75.75 0 0 1 3.75 9.25h12.5a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 10Zm0 4.75a.75.75 0 0 1 .75-.75h12.5a.75.75 0 0 1 0 1.5H3.75a.75.75 0 0 1-.75-.75Z" clip-rule="evenodd"/></svg>
+            </a>
+          </div>
+
+          <div class="hero-service-badge" id="schedule-status">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current" stroke-width="2">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 7v5l3 2"/>
+              </svg>
+            </div>
+            <div class="text-xs leading-snug">
+              <p class="font-bold text-white flex items-center">
+                <span class="service-dot" aria-hidden="true"></span>
+                <span id="status-headline">Miércoles a lunes</span>
+              </p>
+              <p class="text-muted" id="status-detail">11:30 a. m. – 11:30 p. m. · Martes cerrado</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-stage" id="hero-stage" aria-label="Presentación visual de hamburguesas de la casa">
+          <div class="hero-glow" aria-hidden="true"></div>
+
+          <!-- Decoración flotante inspirada en la composición -->
+          <svg aria-hidden="true" viewBox="0 0 120 120" class="hero-layer hero-layer-accent right-[3%] top-[2%] size-14 text-red-500/85 sm:size-16">
+            <path d="M88 18c-8 4-10 12-10 12s11-2 15-8c2-3-1-6-5-4Z" fill="#22c55e"/>
+            <path d="M78 28C66 44 50 74 26 94c-5 4-1 10 5 8 27-9 50-35 58-63 2-8-6-16-11-11Z" fill="currentColor"/>
+          </svg>
+
+          <!-- Semillas / chispas flotantes sobre la hamburguesa superior -->
+          <svg aria-hidden="true" viewBox="0 0 160 70" class="hero-layer hero-layer-accent right-[18%] top-[1%] z-20 w-28 text-amber/80 sm:w-32">
+            <ellipse cx="42" cy="18" rx="4" ry="2" transform="rotate(-25 42 18)" fill="#f5d0a9"/>
+            <ellipse cx="78" cy="10" rx="4.5" ry="2" transform="rotate(15 78 10)" fill="#f5d0a9"/>
+            <ellipse cx="108" cy="24" rx="4" ry="1.8" transform="rotate(42 108 24)" fill="#f5d0a9"/>
+            <ellipse cx="64" cy="34" rx="3.5" ry="1.8" transform="rotate(-12 64 34)" fill="#f79e1b"/>
+            <ellipse cx="95" cy="42" rx="4" ry="2" transform="rotate(30 95 42)" fill="#f5d0a9"/>
+            <ellipse cx="52" cy="52" rx="3.5" ry="1.8" transform="rotate(-35 52 52)" fill="#f79e1b"/>
+          </svg>
+
+          <!-- Hamburguesa superior derecha -->
+          <div class="hero-layer hero-layer-top">
+            <img src="assets/cremosa.jpg" alt="Hamburguesa especial bañada en salsa cremosa" class="hero-burger-masked" fetchpriority="high">
+          </div>
+
+          <!-- Hamburguesa inferior derecha -->
+          <div class="hero-layer hero-layer-right">
+            <img src="assets/clasica.jpg" alt="Hamburguesa clásica con queso cheddar" class="hero-burger-masked-clasica" fetchpriority="high">
+          </div>
+
+          <!-- Hamburguesa principal protagonista -->
+          <div class="hero-layer hero-layer-main">
+            <img src="assets/portada-doble.png" alt="Hamburguesa doble con cheddar fundido, lechuga, tomate y cebolla morada en pan de ajonjolí" class="hero-burger-main" fetchpriority="high">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="antojos" class="catalog" aria-labelledby="food-title">
+      <div class="shell">
+        <div class="section-head">
+          <p class="eyebrow">Especialidades de la casa</p>
+          <h2 id="food-title" class="section-title">Nuestro <span class="text-amber">Menú</span></h2>
+          <p class="section-subtitle">Explora las hamburguesas y perros calientes de esta maqueta. Toca cualquier fotografía para verla en detalle.</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filtrar menú por categoría">
+          <button type="button" class="filter-pill" data-filter="todos" aria-pressed="true">Todos (5)</button>
+          <button type="button" class="filter-pill" data-filter="hamburguesas" aria-pressed="false">Hamburguesas (3)</button>
+          <button type="button" class="filter-pill" data-filter="perros" aria-pressed="false">Perros calientes (2)</button>
+        </div>
+
+        <div class="food-grid" id="menu-grid" aria-live="polite">
+          <article class="product" data-category="hamburguesas">
+            <button type="button" class="product-media-btn" data-lightbox-src="assets/doble.jpg" data-lightbox-title="Hamburguesa doble" data-lightbox-desc="Doble carne a la plancha con queso cheddar fundido, lechuga fresca y pan brioche dorado." aria-label="Ampliar foto de Hamburguesa doble">
+              <img src="assets/doble.jpg" alt="Hamburguesa doble con doble queso cheddar fundido y papas fritas" loading="lazy">
+              <span class="product-badge is-featured">Favorita</span>
+              <span class="product-zoom-hint" aria-hidden="true">
+                <svg viewBox="0 0 20 20" class="size-4 fill-current"><path d="M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM2 9a7 7 0 1 1 12.452 4.391l3.328 3.329a.75.75 0 1 1-1.06 1.06l-3.329-3.328A7 7 0 0 1 2 9Z"/></svg>
+              </span>
+            </button>
+            <div class="product-body">
+              <div>
+                <h3>Hamburguesa doble</h3>
+                <p class="product-desc">Doble carne jugosa a la plancha, doble capa de queso cheddar fundido, lechuga fresca y pan tostado.</p>
+              </div>
+              <div class="product-meta">
+                <span>Hamburguesas</span>
+                <span class="price-tag">Precio por confirmar</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="product" data-category="hamburguesas">
+            <button type="button" class="product-media-btn" data-lightbox-src="assets/cremosa.jpg" data-lightbox-title="Hamburguesas especiales" data-lightbox-desc="Carne sellada a la plancha con tocineta crujiente, queso derretido y abundante salsa cremosa de la casa." aria-label="Ampliar foto de Hamburguesas especiales">
+              <img src="assets/cremosa.jpg" class="scale-[1.04] object-[center_58%]" alt="Hamburguesa especial bañada en salsa cremosa con tocineta y queso" loading="lazy">
+              <span class="product-badge">Especial</span>
+              <span class="product-zoom-hint" aria-hidden="true">
+                <svg viewBox="0 0 20 20" class="size-4 fill-current"><path d="M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM2 9a7 7 0 1 1 12.452 4.391l3.328 3.329a.75.75 0 1 1-1.06 1.06l-3.329-3.328A7 7 0 0 1 2 9Z"/></svg>
+              </span>
+            </button>
+            <div class="product-body">
+              <div>
+                <h3>Hamburguesas</h3>
+                <p class="product-desc">Preparación especial con tocineta crocante, queso fundido y nuestra salsa cremosa característica en pan con ajonjolí.</p>
+              </div>
+              <div class="product-meta">
+                <span>Hamburguesas</span>
+                <span class="price-tag">Precio por confirmar</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="product" data-category="hamburguesas">
+            <button type="button" class="product-media-btn" data-lightbox-src="assets/clasica.jpg" data-lightbox-title="Hamburguesa clásica" data-lightbox-desc="La receta tradicional: carne a la parrilla, queso cheddar, tomate fresco, lechuga y salsa en pan con ajonjolí." aria-label="Ampliar foto de Hamburguesa clásica">
+              <img src="assets/clasica.jpg" class="scale-[1.08] object-[center_74%]" alt="Hamburguesa clásica con queso cheddar, tomate y lechuga en pan con ajonjolí" loading="lazy">
+              <span class="product-badge">Clásica</span>
+              <span class="product-zoom-hint" aria-hidden="true">
+                <svg viewBox="0 0 20 20" class="size-4 fill-current"><path d="M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM2 9a7 7 0 1 1 12.452 4.391l3.328 3.329a.75.75 0 1 1-1.06 1.06l-3.329-3.328A7 7 0 0 1 2 9Z"/></svg>
+              </span>
+            </button>
+            <div class="product-body">
+              <div>
+                <h3>Hamburguesa clásica</h3>
+                <p class="product-desc">Carne a la plancha, queso cheddar, rodajas de tomate fresco, lechuga crujiente y salsa de la casa.</p>
+              </div>
+              <div class="product-meta">
+                <span>Hamburguesas</span>
+                <span class="price-tag">Precio por confirmar</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="product is-wide" data-category="perros">
+            <button type="button" class="product-media-btn" data-lightbox-src="assets/especial.jpg" data-lightbox-title="Perro polaco" data-lightbox-desc="Salchicha polaca dorada en pan suave con topping crocante, cebolla morada, perejil fresco y salsa especial." aria-label="Ampliar foto de Perro polaco">
+              <img src="assets/especial.jpg" alt="Perro polaco con cebolla morada, perejil y salsa cremosa" loading="lazy">
+              <span class="product-badge is-featured">Recomendado</span>
+              <span class="product-zoom-hint" aria-hidden="true">
+                <svg viewBox="0 0 20 20" class="size-4 fill-current"><path d="M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM2 9a7 7 0 1 1 12.452 4.391l3.328 3.329a.75.75 0 1 1-1.06 1.06l-3.329-3.328A7 7 0 0 1 2 9Z"/></svg>
+              </span>
+            </button>
+            <div class="product-body">
+              <div>
+                <h3>Perro polaco</h3>
+                <p class="product-desc">Salchicha polaca a la plancha en pan dorado, coronada con cebolla morada fresca, toques crocantes y salsa especial.</p>
+              </div>
+              <div class="product-meta">
+                <span>Perros calientes</span>
+                <span class="price-tag">Precio por confirmar</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="product is-wide" data-category="perros">
+            <button type="button" class="product-media-btn" data-lightbox-src="assets/perros-con-queso.jpg" data-lightbox-title="Perros calientes" data-lightbox-desc="Perros calientes estilo tradicional con queso fundido, carne sazonada, cebolla picada y cilantro fresco." aria-label="Ampliar foto de Perros calientes">
+              <img src="assets/perros-con-queso.jpg" class="object-[center_60%]" alt="Perros calientes con queso fundido, carne, cebolla y cilantro" loading="lazy">
+              <span class="product-badge">Con queso</span>
+              <span class="product-zoom-hint" aria-hidden="true">
+                <svg viewBox="0 0 20 20" class="size-4 fill-current"><path d="M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM2 9a7 7 0 1 1 12.452 4.391l3.328 3.329a.75.75 0 1 1-1.06 1.06l-3.329-3.328A7 7 0 0 1 2 9Z"/></svg>
+              </span>
+            </button>
+            <div class="product-body">
+              <div>
+                <h3>Perros calientes</h3>
+                <p class="product-desc">Salchicha tradicional en pan tostado con queso cheddar derretido, carne guisada, cebolla picada y cilantro fresco.</p>
+              </div>
+              <div class="product-meta">
+                <span>Perros calientes</span>
+                <span class="price-tag">Precio por confirmar</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="catalog-note">
+          <span>Imágenes de referencia. Para consultar precios del día y disponibilidad:</span>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram @tumarca</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://api.whatsapp.com/send?phone=000000000000" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="visit" id="ubicacion" aria-labelledby="visit-title">
+      <div class="shell visit-inner">
+        <div class="visit-copy">
+          <p class="eyebrow">
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4 fill-none stroke-current" stroke-width="2.2"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            Ubicación y atención
+          </p>
+          <h2 id="visit-title">VISITA NUESTRO <em>LOCAL DEMO</em></h2>
+          <p class="mt-3 text-muted">Sección de ejemplo para mostrar la dirección, horarios, métodos de pago y mapa interactivo de tu negocio.</p>
+
+          <dl class="info-cards">
+            <div class="info-card">
+              <div class="info-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              </div>
+              <div>
+                <dt>Dirección</dt>
+                <dd>Av. Principal, Sector Centro, Ciudad Ejemplo</dd>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <div class="info-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              </div>
+              <div>
+                <dt>Horario</dt>
+                <dd>De miércoles a lunes, de 11:30 a. m. a 11:30 p. m.<br><span class="text-muted">Martes cerrado.</span></dd>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <div class="info-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>
+              </div>
+              <div>
+                <dt>Métodos de pago</dt>
+                <dd>Punto de venta, efectivo y pago móvil.</dd>
+              </div>
+            </div>
+          </dl>
+
+          <div class="visit-actions">
+            <a class="btn-primary" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">
+              Abrir en Google Maps
+            </a>
+            <a class="btn-secondary" href="https://api.whatsapp.com/send?phone=000000000000" target="_blank" rel="noopener noreferrer">
+              Consultar por WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="map-frame">
+          <iframe class="map" title="Mapa de ubicación de ejemplo" src="https://maps.google.com/maps?q=0%2C0&amp;z=2&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <a class="brand" href="#inicio" aria-label="Burger Studio, volver al inicio">
+        <span>Burger<span class="brand-accent">Studio</span></span>
+        <span class="brand-sub">Modelo Demo</span>
+      </a>
+
+      <div class="footer-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#antojos">Menú</a>
+        <a href="#ubicacion">Ubicación</a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">@tumarca</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="photo-modal" class="photo-modal" aria-labelledby="modal-title">
+    <div class="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
+      <h3 id="modal-title" class="text-xl font-bold tracking-tight text-white"></h3>
+      <button type="button" id="modal-close" class="grid size-9 place-items-center rounded-full border border-white/20 text-white hover:bg-amber hover:text-obsidian" aria-label="Cerrar vista ampliada">
+        <svg aria-hidden="true" viewBox="0 0 20 20" class="size-5 fill-current"><path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z"/></svg>
+      </button>
+    </div>
+    <img id="modal-image" src="" alt="">
+    <p id="modal-desc" class="px-5 py-4 text-sm leading-relaxed text-muted"></p>
+  </dialog>
+</body>
+</html>
