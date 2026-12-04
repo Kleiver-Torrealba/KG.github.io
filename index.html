@@ -3,114 +3,110 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portafolio de Kleiver Torrealba. Explora sus proyectos web y maquetas.">
-  <meta name="theme-color" content="#f5f3eb">
-  <title>Kleiver Torrealba · Portafolio web</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --paper: #f5f3eb;
-      --ink: #22271f;
-      --muted: #4d5548;
-      --line: #cbd0c0;
-      --green: #d8e752;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font: 1rem/1.55 system-ui, sans-serif;
-    }
-    a { color: inherit; }
-    a:focus-visible { outline: 3px solid #34652d; outline-offset: 5px; }
-    .wrap { width: min(69rem, calc(100% - 3rem)); margin-inline: auto; }
-    .bar, .footer {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem 2rem;
-      padding-block: 1.2rem;
-      font-weight: 650;
-    }
-    .bar { border-bottom: 1px solid var(--line); }
-    .bar a, .footer a { text-underline-offset: .25em; }
-    .hero { padding-block: clamp(3.5rem, 10vw, 8rem); }
-    .hero h1, h2, .project h3 { margin: 0; font-family: Georgia, serif; font-weight: 400; }
-    .hero h1 { font-size: clamp(3.2rem, 10.5vw, 8rem); line-height: .94; letter-spacing: -.065em; }
-    .hero p { max-width: 34rem; color: var(--muted); margin: 1.5rem 0; font-size: clamp(1.08rem, 2vw, 1.25rem); }
-    .button {
-      display: inline-block;
-      padding: .65rem 1.1rem;
-      border: 1px solid var(--ink);
-      border-radius: 2rem;
-      background: var(--ink);
-      color: #fff;
-      font-weight: 650;
-      text-decoration: none;
-    }
-    .button:hover { background: var(--green); color: var(--ink); }
-    #proyectos { padding-block: 1.65rem clamp(3rem, 8vw, 6rem); border-top: 1px solid var(--line); }
-    h2 { margin-bottom: 1.3rem; font-size: clamp(2.3rem, 5.5vw, 3.5rem); letter-spacing: -.045em; }
-    .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); gap: 1.5rem; }
-    .project { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); overflow: hidden; border: 1px solid var(--line); border-radius: 1rem; background: #fbfaf5; }
-    .project-cover {
-      display: grid;
-      min-height: 15rem;
-      place-items: center;
-      padding: 1.5rem;
-      background: var(--green);
-      text-align: center;
-      font: italic clamp(2.15rem, 5.2vw, 4.5rem)/.88 Georgia, serif;
-      letter-spacing: -.08em;
-    }
-    .project-copy { align-self: center; padding: clamp(1.35rem, 4.8vw, 3rem); }
-    .project-copy p { margin: .55rem 0 0; color: var(--muted); }
-    .project-copy .type { margin: 0 0 .4rem; font-size: .82rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
-    .project h3 { font-size: clamp(1.75rem, 3.7vw, 2.75rem); letter-spacing: -.045em; }
-    .footer { border-top: 1px solid var(--line); }
-    @media (max-width: 36rem) {
-      .wrap { width: calc(100% - 2rem); }
-      .project { grid-template-columns: 1fr; }
-      .project-cover { min-height: 11rem; }
-    }
-  </style>
+  <meta name="theme-color" content="#111310">
+  <meta name="description" content="Portafolio de Kleiver Torrealba, desarrollador full-stack. Proyectos de comercio, control de asistencia y cotizaciones comerciales.">
+  <title>Kleiver Torrealba · Full-Stack Developer</title>
+  <link rel="stylesheet" href="./assets/portfolio.css">
 </head>
 <body>
-  <header class="wrap bar">
-    <strong>Portafolio web</strong>
-    <nav aria-label="Navegación principal">
-      <a href="#proyectos">Proyectos</a>
-    </nav>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="shell site-header__inner">
+      <a class="brand" href="./">
+        <span class="brand__mark" aria-hidden="true">KT</span>
+        <span class="brand__name">Kleiver Torrealba</span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <ul class="nav-list" role="list">
+          <li><a class="nav-link" href="#proyectos">Proyectos</a></li>
+          <li><a class="nav-link" href="#contacto">Contacto</a></li>
+          <li><a class="nav-link" href="https://github.com/Kleiver-Torrealba">GitHub <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main class="wrap">
-    <section class="hero" aria-labelledby="nombre">
-      <h1 id="nombre">Kleiver<br>Torrealba</h1>
-      <p>Aquí reúno las páginas web que voy creando, desde mis primeras maquetas hasta mis próximos proyectos.</p>
-      <a class="button" href="#proyectos">Ver proyectos</a>
+  <main id="contenido" class="shell" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__copy">
+        <p class="eyebrow">Full-Stack Developer</p>
+        <h1 id="hero-title">Webs para vender. <em>Sistemas para operar.</em></h1>
+        <p class="hero__summary">Desarrollo sitios comerciales y aplicaciones web que agilizan tareas como registrar asistencia o generar cotizaciones.</p>
+        <a class="action action--primary" href="#proyectos">Explorar proyectos <span aria-hidden="true">↓</span></a>
+      </div>
+
+      <aside class="stack" aria-labelledby="stack-title">
+        <h2 class="eyebrow" id="stack-title">Stack principal</h2>
+        <ul class="stack__list" role="list">
+          <li>Python</li>
+          <li>Django</li>
+          <li>PostgreSQL</li>
+          <li>JavaScript</li>
+          <li>HTML/CSS</li>
+        </ul>
+      </aside>
     </section>
 
-    <section id="proyectos" aria-labelledby="titulo-proyectos">
-      <h2 id="titulo-proyectos">Proyectos</h2>
-      <div class="projects">
-        <article class="project">
-          <div class="project-cover" aria-hidden="true">Burger<br>Studio</div>
-          <div class="project-copy">
-            <p class="type">Maqueta</p>
-            <h3>BurgerStudio</h3>
-            <p>Mi primera página web, una maqueta de tienda para una hamburguesería.</p>
-            <p><a class="button" href="./burgerstudio/">Ver BurgerStudio</a></p>
+    <section id="proyectos" class="work" aria-labelledby="work-title">
+      <div class="section-heading">
+        <h2 id="work-title">Proyectos</h2>
+      </div>
+
+      <div class="bento">
+        <article class="project project--featured" aria-labelledby="burger-title">
+          <div class="project__body">
+            <p class="eyebrow project__kind">Proyecto destacado</p>
+            <h3 id="burger-title">BurgerStudio</h3>
+            <p class="project__description">Landing comercial y catálogo interactivo para gastronomía. Permite explorar el menú, personalizar platos y armar un pedido desde el carrito.</p>
+            <a class="action action--primary" href="./burgerstudio/">Ver BurgerStudio <span aria-hidden="true">↗</span></a>
           </div>
+          <div class="burger-art">
+            <img src="./burgerstudio/assets/portada-doble.png" width="1254" height="1254" alt="Hamburguesa doble del catálogo original de BurgerStudio" decoding="async">
+          </div>
+        </article>
+
+        <article class="project project--secondary" aria-labelledby="aura-title">
+          <div class="project__body">
+            <p class="eyebrow project__kind">Asistencia universitaria</p>
+            <h3 id="aura-title">AURA</h3>
+            <p class="project__description">Sistema full-stack con Django y PostgreSQL. Registra la asistencia mediante códigos QR dinámicos y muestra los resultados de cada clase en tiempo real.</p>
+            <a class="action action--outline" href="https://github.com/Kleiver-Torrealba/AURA-sistema-asistencia-virtual">Ver código de AURA <span aria-hidden="true">↗</span></a>
+          </div>
+          <figure class="mockup">
+            <img src="./assets/proyectos/aura.png" width="1536" height="1024" alt="Panel de asistencia con un código QR y un listado de registros" loading="lazy" decoding="async">
+            <figcaption>Vista conceptual</figcaption>
+          </figure>
+        </article>
+
+        <article class="project project--secondary" aria-labelledby="quotes-title">
+          <div class="project__body">
+            <p class="eyebrow project__kind">Documentos comerciales</p>
+            <h3 id="quotes-title">Plataforma de Cotizaciones Comerciales</h3>
+            <p class="project__description">Aplicación full-stack para preparar cotizaciones y generar automáticamente un documento PDF listo para enviar al cliente.</p>
+          </div>
+          <figure class="mockup">
+            <img src="./assets/proyectos/cotizaciones.png" width="1536" height="1024" alt="Editor de partidas de una cotización junto a la vista previa del documento PDF" loading="lazy" decoding="async">
+            <figcaption>Vista conceptual</figcaption>
+          </figure>
         </article>
       </div>
     </section>
   </main>
 
-  <footer class="wrap footer">
-    <span>Kleiver Torrealba</span>
-    <a href="https://github.com/Kleiver-Torrealba">GitHub</a>
+  <footer id="contacto" class="site-footer" aria-labelledby="contact-title">
+    <div class="shell contact">
+      <div>
+        <p class="eyebrow">Contacto</p>
+        <h2 id="contact-title">Kleiver Torrealba</h2>
+      </div>
+      <ul class="contact__links" role="list">
+        <li><a class="action action--outline" href="https://github.com/Kleiver-Torrealba">Perfil de GitHub <span aria-hidden="true">↗</span></a></li>
+        <!-- Para activar un canal, sustituye el valor de ejemplo y descomenta su elemento.
+        <li><a class="action action--outline" href="https://wa.me/TU_NUMERO">WhatsApp <span aria-hidden="true">↗</span></a></li>
+        <li><a class="action action--outline" href="https://www.instagram.com/TU_USUARIO/">Instagram <span aria-hidden="true">↗</span></a></li>
+        En WhatsApp, usa el código de país y el número con solo dígitos. -->
+      </ul>
+    </div>
   </footer>
 </body>
 </html>
