@@ -54,13 +54,17 @@ jobs:
                     }));
                     return {
                       scrollWidth: document.documentElement.scrollWidth,
+                      overflow: Array.from(document.body.querySelectorAll('*')).map(node => {
+                        const rect = node.getBoundingClientRect();
+                        return { name: node.className.baseVal ?? node.className, left: rect.left, right: rect.right };
+                      }).filter(node => node.right > innerWidth + 1),
                       visibleLinks: Array.from(document.querySelectorAll('a:not(.skip-link)'), link => {
                         const { width, height } = link.getBoundingClientRect();
                         return { width, height, text: link.textContent.trim() };
                       })
                     };
                   });
-                  assert.ok(geometry.scrollWidth <= width, 'Horizontal overflow at ' + width);
+                  assert.ok(geometry.scrollWidth <= width, 'Horizontal overflow at ' + width + ': ' + JSON.stringify(geometry.overflow));
                   for (const link of geometry.visibleLinks) {
                     assert.ok(link.width >= 44 && link.height >= 44, link.text + ' has a small target');
                   }

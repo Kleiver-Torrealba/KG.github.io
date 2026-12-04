@@ -345,6 +345,7 @@ a {
   position: relative;
   display: grid;
   place-items: center;
+  inline-size: 100%;
   aspect-ratio: 4 / 3;
   min-inline-size: 0;
   min-block-size: 12.5rem;
