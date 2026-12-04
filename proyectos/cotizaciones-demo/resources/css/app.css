@@ -1,0 +1,28 @@
+@import 'tailwindcss';
+@import './icons.css';
+@import './workspace.css';
+@import './dashboard.css';
+@import './views.css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@theme {
+    --font-sans: Inter, system-ui, sans-serif;
+    --color-sheet: #16131B;
+    --color-well: #110F14;
+    --color-field: #18151E;
+    --color-line: rgba(255,255,255,.07);
+    --color-ink: #F5F3F7;
+    --color-subtle: #9B95A3;
+    --color-caption: #8A8691;
+    --color-plum: #9E7B9F;
+    --color-petal: #C9A9CA;
+    --color-action: #B896B9;
+    --color-active: #634e66;
+    --color-good: #34D399;
+    --color-bad: #F87171;
+    --color-good-bg: #172923;
+    --color-bad-bg: #302025;
+}
+
