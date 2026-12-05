@@ -920,6 +920,107 @@ a:focus-visible {
   .finance-animated *, .finance-type__ink::after { animation: none !important; }
 }
   </style>
+  <style>
+.project__media--aura .aura-preview {
+  display: block;
+  width: 100%;
+  max-height: 32rem;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 18px;
+  background: #110f14;
+  fill: #f4f1ea;
+  font: 600 13px Manrope, sans-serif;
+}
+.aura-wordmark { font-size: 17px; font-weight: 800; letter-spacing: 4px; }
+.aura-icons { fill: none; stroke: #a1a0aa; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.aura-records, .aura-login-label { fill: #a1a0aa; font-size: 11px; }
+.aura-panel-title { font-size: 12px; }
+.aura-qr-label { fill: #333038; font-size: 10px; }
+.aura-validated { fill: #c5f135; font-size: 11px; }
+.aura-login-title { font-size: 21px; font-weight: 800; }
+.aura-login-button { fill: #141416; font-weight: 800; }
+.aura-login, .aura-beam { opacity: 0; }
+.aura-phone { transform-origin: 241px 212px; transform: rotate(-3deg); }
+.aura-login { transform-origin: 300px 220px; }
+.aura-qr { transform-origin: 241px 221px; }
+.aura-login-press { transform-origin: 300px 297.5px; }
+.aura-playback {
+  padding: 0 .45rem;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.aura-playback:hover { color: #f5f3f7; }
+.aura-playback:focus-visible { outline: 2px solid #c5f135; outline-offset: 3px; }
+.aura-playback[hidden] { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .aura-preview :is(.aura-login, .aura-login-email, .aura-email-tail, .aura-login-password,
+    .aura-login-press, .aura-dashboard, .aura-qr, .aura-phone, .aura-beam, .aura-validated, .aura-indicator) {
+    animation-name: var(--aura-motion);
+    animation-duration: 8s;
+    animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+    animation-iteration-count: infinite;
+    animation-fill-mode: both;
+  }
+  .aura-login { --aura-motion: aura-login; }
+  .aura-login-email { --aura-motion: aura-fill; }
+  .aura-email-tail { --aura-motion: aura-fill; animation-delay: .16s; }
+  .aura-login-password { --aura-motion: aura-fill; animation-delay: .38s; }
+  .aura-login-press { --aura-motion: aura-press; }
+  .aura-dashboard { --aura-motion: aura-dashboard; }
+  .aura-qr { --aura-motion: aura-qr; }
+  .aura-phone { --aura-motion: aura-phone; }
+  .aura-beam { --aura-motion: aura-beam; }
+  .aura-validated, .aura-indicator { --aura-motion: aura-confirm; }
+  .aura-indicator:nth-child(2) { animation-delay: 90ms; }
+  .aura-indicator:nth-child(3) { animation-delay: 180ms; }
+  .aura-indicator:nth-child(4) { animation-delay: 270ms; }
+  .project__media--aura.is-paused .aura-preview * { animation-play-state: paused; }
+}
+
+@keyframes aura-login {
+  0%, 25% { opacity: 1; transform: scale(1); }
+  30%, 95% { opacity: 0; transform: scale(.96); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes aura-fill {
+  0%, 7%, 95%, 100% { opacity: 0; }
+  10%, 92% { opacity: 1; }
+}
+@keyframes aura-press {
+  0%, 23%, 27%, 100% { transform: scale(1); }
+  25% { transform: scale(.95); }
+}
+@keyframes aura-dashboard {
+  0%, 27% { opacity: 0; transform: translateY(5px); }
+  34%, 95% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(0); }
+}
+@keyframes aura-qr {
+  0%, 30% { opacity: 0; transform: scale(.9); }
+  40%, 100% { opacity: 1; transform: scale(1); }
+}
+@keyframes aura-phone {
+  0%, 57.5% { opacity: 0; transform: translate(20px, 36px) rotate(-6deg); }
+  64%, 100% { opacity: 1; transform: translate(0, 0) rotate(-3deg); }
+}
+@keyframes aura-beam {
+  0%, 63% { opacity: 0; transform: translateY(0); }
+  65% { opacity: 1; transform: translateY(0); }
+  78% { opacity: 1; transform: translateY(126px); }
+  80%, 100% { opacity: 0; transform: translateY(126px); }
+}
+@keyframes aura-confirm {
+  0%, 78% { opacity: 0; }
+  80.5%, 100% { opacity: 1; }
+}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -1196,9 +1297,80 @@ a:focus-visible {
             <a class="project__action" href="https://github.com/Kleiver-Torrealba/AURA-sistema-asistencia-virtual">Ver código de AURA</a>
           </div>
         </div>
-        <figure class="project__media project__media--aura">
-          <img src="./assets/proyectos/aura.png" alt="Propuesta visual del panel de asistencia con un código QR y una tabla de registros" width="1536" height="1024" loading="lazy" decoding="async">
-          <figcaption>Vista conceptual de la interfaz</figcaption>
+        <figure class="project__media project__media--aura" data-component="AuraPreviewAnimation">
+          <svg class="aura-preview" viewBox="0 0 600 400" role="img" aria-labelledby="aura-preview-title aura-preview-desc">
+            <title id="aura-preview-title">Vista previa de asistencia en AURA</title>
+            <desc id="aura-preview-desc">Un docente inicia sesión. AURA muestra un código QR. Un teléfono lo escanea y el panel confirma la asistencia. Secuencia ilustrativa.</desc>
+            <rect width="600" height="400" fill="#110f14"/>
+            <rect x="24" y="33" width="552" height="334" rx="16" fill="#0d0c10" stroke="#26252d"/>
+            <path d="M24 79h552" fill="none" stroke="#26252d"/>
+            <text x="46" y="62" class="aura-wordmark">AURA</text>
+
+            <g class="aura-dashboard">
+              <path d="M99 79v288" fill="none" stroke="#26252d"/>
+              <path d="M131 56h46" stroke="#c5f135" stroke-width="6" stroke-linecap="round"/>
+              <path d="M191 56h56m241 0h61" stroke="#26252d" stroke-width="6" stroke-linecap="round"/>
+              <g class="aura-icons">
+                <g transform="translate(50 101)"><path d="m0 7 12-5 12 5-12 6zM4 9v7q8 6 16 0V9m4-2v11"/></g>
+                <rect x="39" y="139" width="46" height="40" rx="10" fill="#c5f135" fill-opacity=".12" stroke="none"/>
+                <g transform="translate(50 147)" stroke="#c5f135"><rect x="2" y="4" width="20" height="18" rx="2"/><path d="M7 2v5m10-5v5M2 10h20M7 14h2m6 0h2M7 18h2m6 0h2"/></g>
+                <g transform="translate(50 194)"><path d="M4 21v-6m8 6V9m8 12V3"/></g>
+                <g transform="translate(50 239)"><path d="m9 2-1 4-4 1 1 4-3 3 3 3 4-1 3 4 3-4 4 1 3-3-3-3 1-4-4-1-1-4z"/><circle cx="12" cy="11" r="3"/></g>
+              </g>
+              <g class="aura-qr">
+                <rect x="117" y="99" width="247" height="244" rx="13" fill="#f4f1ea"/>
+                <text x="240.5" y="129" text-anchor="middle" class="aura-qr-label">Código de asistencia</text>
+                <path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM9 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM14 1h1v1h-1zM20 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM17 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM14 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM20 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM18 8h1v1h-1zM1 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM9 10h1v1h-1zM12 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM0 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM8 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM17 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM0 15h1v1h-1zM6 15h1v1h-1zM8 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM0 17h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM6 17h1v1h-1zM9 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM19 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM12 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM0 20h1v1h-1zM1 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1z" transform="translate(180 151) scale(5.761904761904762)" fill="#141416" shape-rendering="crispEdges"/>
+                <text x="240.5" y="321" text-anchor="middle" class="aura-qr-label">Escanea para registrar tu asistencia</text>
+              </g>
+              <rect x="379" y="99" width="180" height="244" rx="13" fill="#110f14" stroke="#26252d"/>
+              <g class="aura-icons" transform="translate(394 117)"><path d="M0 8 11 1l11 7M2 10h18M4 11v9m7-9v9m7-9v9M1 22h20"/></g>
+              <text x="423" y="134" class="aura-panel-title">Registro de clase</text>
+              <path d="M393 151h152m-152 43h152m-152 43h152m-152 43h152" fill="none" stroke="#26252d"/>
+              <g class="aura-records">
+                <text x="395" y="178">Estudiante 01</text><text x="395" y="221">Estudiante 02</text>
+                <text x="395" y="264">Estudiante 03</text><text x="395" y="307">Estudiante 04</text>
+                <path d="M538 173h.01m-.01 43h.01m-.01 43h.01m-.01 43h.01" fill="none" stroke="#50505a" stroke-width="10" stroke-linecap="round"/>
+                <g fill="#c5f135">
+                  <circle class="aura-indicator" cx="538" cy="173" r="5"/>
+                  <circle class="aura-indicator" cx="538" cy="216" r="5"/>
+                  <circle class="aura-indicator" cx="538" cy="259" r="5"/>
+                  <circle class="aura-indicator" cx="538" cy="302" r="5"/>
+                </g>
+              </g>
+              <g class="aura-phone">
+                <path d="M179 121h123a15 15 0 0 1 15 15v152a15 15 0 0 1-15 15H179a15 15 0 0 1-15-15V136a15 15 0 0 1 15-15zM176 144v134h129V144z" fill-rule="evenodd" fill="#141416"/>
+                <rect x="164" y="121" width="153" height="182" rx="15" fill="none" stroke="#615d6a" stroke-width="2"/>
+                <path d="M232 133h17" stroke="#a1a0aa" stroke-width="2" stroke-linecap="round"/>
+                <path d="M180 157v-9h9m103 0h9v9m0 110v9h-9m-103 0h-9v-9" stroke="#c5f135" stroke-width="1.5" fill="none"/>
+                <g class="aura-beam">
+                  <path d="M179 149h123" stroke="#c5f135" stroke-opacity=".23" stroke-width="6"/>
+                  <path d="M179 149h123" stroke="#c5f135" stroke-width="1.5"/>
+                </g>
+                <g class="aura-validated">
+                  <rect x="197" y="272" width="87" height="20" rx="10" fill="#242d17" stroke="#c5f135" stroke-opacity=".4"/>
+                  <path d="m207 282 3 3 5-6" fill="none" stroke="#c5f135" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <text x="222" y="286">Validado</text>
+                </g>
+              </g>
+            </g>
+
+            <g class="aura-login">
+              <rect x="174" y="96" width="252" height="249" rx="14" fill="#110f14" stroke="#26252d"/>
+              <text x="198" y="133" class="aura-login-title">Iniciar sesión</text>
+              <text x="198" y="157" class="aura-login-label">Correo institucional</text>
+              <rect x="198" y="166" width="204" height="31" rx="6" fill="#0d0c10" stroke="#26252d"/>
+              <g class="aura-login-email"><text x="210" y="186">docente<tspan class="aura-email-tail">@aura.edu</tspan></text></g>
+              <text x="198" y="218" class="aura-login-label">Contraseña</text>
+              <rect x="198" y="227" width="204" height="31" rx="6" fill="#0d0c10" stroke="#26252d"/>
+              <text class="aura-login-password" x="210" y="247">••••••••</text>
+              <g class="aura-login-press">
+                <rect x="198" y="280" width="204" height="35" rx="8" fill="#c5f135"/>
+                <text x="300" y="302" text-anchor="middle" class="aura-login-button">Ingresar</text>
+              </g>
+            </g>
+          </svg>
+          <figcaption><span class="aura-static-caption">Demostración de asistencia</span><button class="aura-playback" type="button" hidden>Pausar animación</button></figcaption>
         </figure>
       </article>
     </section>
@@ -1653,6 +1825,27 @@ a:focus-visible {
         card.addEventListener("pointercancel", stopTracking);
         interactive.addEventListener("change", stopTracking);
       }
+    })();
+  </script>
+  <script>
+    (() => {
+      const preview = document.querySelector('[data-component="AuraPreviewAnimation"]');
+      const playback = preview.querySelector('.aura-playback');
+      const caption = preview.querySelector('.aura-static-caption');
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+      const syncPlayback = () => {
+        playback.hidden = reduced.matches;
+        caption.hidden = !reduced.matches;
+      };
+
+      playback.addEventListener('click', () => {
+        const paused = preview.classList.toggle('is-paused');
+        playback.textContent = paused ? 'Reanudar animación' : 'Pausar animación';
+      });
+
+      reduced.addEventListener('change', syncPlayback);
+      syncPlayback();
     })();
   </script>
 </body>
