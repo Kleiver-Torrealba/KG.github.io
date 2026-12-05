@@ -470,6 +470,8 @@ function linksAndContact() {
     const link = select(`[data-social="${channel}"]`);
     link.href = url;
     link.hidden = false;
+    link.removeAttribute("aria-disabled");
+    link.removeAttribute("title");
   }
   if (profile.linkedinUrl) {
     const link = external("in", profile.linkedinUrl);
