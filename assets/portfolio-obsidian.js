@@ -520,53 +520,6 @@ function linksAndContact() {
     card.append(meta, title, description, footer);
     grid.append(card);
   }
-  const form = select(".contact-form"),
-    status = form.querySelector(".form-status"),
-    backup = form.querySelector(".message-copy");
-  if (number)
-    form.querySelector("button").textContent = "Send Message via WhatsApp";
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const data = new FormData(form);
-    const values = ["name", "email", "subject", "message"].map((k) =>
-      String(data.get(k)).trim(),
-    );
-    const [name, email, subject, message] = values;
-    if (!name || !subject || !message) {
-      status.textContent = "Completa el nombre, el asunto y el mensaje.";
-      return;
-    }
-    const text = [
-      "Nombre: " + name,
-      email && "Correo: " + email,
-      "Asunto: " + subject,
-      "",
-      message,
-    ]
-      .filter((v, i) => v || i === 3)
-      .join("\n");
-    if (number) {
-      const link = external(
-        "WhatsApp",
-        whatsapp + "?text=" + encodeURIComponent(text),
-      );
-      link.target = "_blank";
-      link.rel = "noopener";
-      link.click();
-      status.textContent = "Mensaje preparado para WhatsApp.";
-      return;
-    }
-    try {
-      await navigator.clipboard.writeText(text);
-      status.textContent = "Mensaje copiado.";
-    } catch {
-      backup.hidden = false;
-      backup.value = text;
-      backup.focus();
-      backup.select();
-      status.textContent = "Selecciona y copia el mensaje preparado.";
-    }
-  });
 }
 
 function navigation() {

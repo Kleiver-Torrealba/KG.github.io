@@ -61,7 +61,6 @@
   --tooltip-bg: #1e1917;
   --certificate-bg: #17171b;
   --contact-link: #ffc4a1;
-  --field-bg: #090909;
   --intro-backdrop: #050505c9;
   --track-bg: #272222;
   --intro-control: #121213;
@@ -503,7 +502,6 @@ h2 em {
   font-style: normal;
 }
 .about-card,
-.contact-form,
 .certificate-card {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -826,8 +824,7 @@ h2 em {
   text-align: center;
   pointer-events: none;
 }
-.certificate-grid,
-.contact-grid {
+.certificate-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
@@ -853,12 +850,10 @@ h2 em {
   justify-content: space-between;
   gap: 8px;
 }
-.contact-grid {
-  gap: clamp(16px, 4vw, 50px);
-}
 .contact-items {
   margin-top: 22px;
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   gap: 10px;
 }
 .contact-items div {
@@ -870,37 +865,6 @@ h2 em {
 .contact-items a {
   color: var(--contact-link);
   overflow-wrap: anywhere;
-}
-.contact-form {
-  padding: clamp(17px, 3vw, 30px);
-  display: grid;
-  gap: 12px;
-}
-.contact-form label {
-  display: grid;
-  gap: 4px;
-  font-size: 0.84rem;
-}
-.contact-form label span,
-.form-status {
-  color: var(--muted);
-}
-.contact-form input,
-.contact-form textarea {
-  background: var(--field-bg);
-  border: 1px solid var(--line-strong);
-  border-radius: 8px;
-  color: var(--ink);
-  padding: 9px 11px;
-  width: 100%;
-}
-.contact-form textarea {
-  resize: vertical;
-}
-.form-status {
-  font-variant-numeric: tabular-nums;
-  min-height: 1.55em;
-  font-size: 0.83rem;
 }
 .footer {
   text-align: center;
@@ -1043,8 +1007,7 @@ h2 em {
   .lanyard {
     height: 105px;
   }
-  .about-card,
-  .contact-grid {
+  .about-card {
     grid-template-columns: minmax(0, 1fr);
   }
   .enhanced .slide {
