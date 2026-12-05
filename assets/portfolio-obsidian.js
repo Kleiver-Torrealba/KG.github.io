@@ -458,14 +458,23 @@ function linksAndContact() {
         select(".resume").showModal();
       }
     });
-  for (const [label, url] of [
-    ["Instagram", profile.instagramUrl],
-    ["LinkedIn", profile.linkedinUrl],
+  const number = profile.whatsappNumber.replace(/[^0-9]/g, "");
+  const whatsapp = number ? "https://wa.me/" + number : "";
+  const email = profile.email ? "mailto:" + profile.email : "";
+  for (const [channel, url] of [
+    ["whatsapp", whatsapp],
+    ["instagram", profile.instagramUrl],
+    ["email", email],
   ]) {
     if (!url) continue;
-    const link = external(label === "Instagram" ? "Ig" : "in", url);
+    const link = select(`[data-social="${channel}"]`);
+    link.href = url;
+    link.hidden = false;
+  }
+  if (profile.linkedinUrl) {
+    const link = external("in", profile.linkedinUrl);
     link.className = "social";
-    link.setAttribute("aria-label", label);
+    link.setAttribute("aria-label", "LinkedIn");
     select(".socials").append(link);
   }
   function contactItem(label, value, url) {
@@ -477,10 +486,8 @@ function linksAndContact() {
     row.append(term, data);
     select(".contact-items").prepend(row);
   }
-  const number = profile.whatsappNumber.replace(/[^0-9]/g, "");
-  if (number) contactItem("WhatsApp", "+" + number, "https://wa.me/" + number);
-  if (profile.email)
-    contactItem("Email", profile.email, "mailto:" + profile.email);
+  if (whatsapp) contactItem("WhatsApp", "+" + number, whatsapp);
+  if (email) contactItem("Email", profile.email, email);
   const grid = select(".certificate-grid");
   if (profile.certifications.length) grid.replaceChildren();
   for (const credential of profile.certifications) {
@@ -539,7 +546,7 @@ function linksAndContact() {
     if (number) {
       const link = external(
         "WhatsApp",
-        "https://wa.me/" + number + "?text=" + encodeURIComponent(text),
+        whatsapp + "?text=" + encodeURIComponent(text),
       );
       link.target = "_blank";
       link.rel = "noopener";

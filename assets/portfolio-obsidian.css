@@ -235,6 +235,16 @@ h2 em {
   width: 18px;
   fill: currentColor;
 }
+.social[hidden] {
+  display: none;
+}
+.social svg.social__outline {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
@@ -1003,7 +1013,7 @@ h2 em {
     --nav: 105px;
   }
   .nav-frame {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 0;
     padding-top: 10px;
   }
