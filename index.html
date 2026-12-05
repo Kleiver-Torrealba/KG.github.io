@@ -11,8 +11,10 @@
     <title>Kleiver Torrealba | Full Stack Developer</title>
     <link rel="stylesheet" href="assets/portfolio-obsidian.css" />
     <link rel="stylesheet" href="assets/aura-preview.css" />
+    <link rel="stylesheet" href="assets/project-motion.css" />
     <script defer src="assets/portfolio-obsidian.js"></script>
     <script defer src="assets/aura-preview.js"></script>
+    <script defer src="assets/project-motion.js"></script>
   </head>
   <body>
     <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -164,7 +166,7 @@
         >
           <div class="coverflow-stage">
             <div class="slide slide--quotes" aria-label="Vista previa 1">
-              <figure class="project__media project__media--quotes">
+              <figure class="project__media project__media--quotes" data-component="QuotesDashboardMotion">
                 <img
                   src="./assets/proyectos/cotizaciones-demo-obsidiana.webp"
                   alt="Captura real del panel de administración de Cotizaciones Demo"
@@ -173,10 +175,54 @@
                   loading="lazy"
                   decoding="async"
                 />
+                <svg class="quotes-motion" viewBox="0 0 1440 960" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="quotes-motion-fill" x2="0" y2="1">
+                      <stop offset="0" stop-color="#bb9cbf" stop-opacity=".24" />
+                      <stop offset="1" stop-color="#bb9cbf" stop-opacity="0" />
+                    </linearGradient>
+                    <path id="quotes-motion-curve" d="M397 820H1156C1251 820 1257 653 1347 653" pathLength="1" />
+                  </defs>
+                  <path fill="#17141b" d="M370 632h995v197H370z" />
+                  <path fill="none" stroke="#25212a" d="M397 640h950m-950 45h950m-950 45h950m-950 45h950m-950 45h950" />
+                  <g class="quotes-motion__ticks">
+                    <text x="390" y="644">300</text><text x="390" y="689">225</text>
+                    <text x="390" y="734">150</text><text x="390" y="779">75</text>
+                    <text x="390" y="824">0</text>
+                  </g>
+                  <path class="quotes-motion__area" fill="url(#quotes-motion-fill)" d="M1050 820h106C1251 820 1257 653 1347 653V820Z" />
+                  <use class="quotes-motion__line" href="#quotes-motion-curve" />
+                  <g class="quotes-motion__tip">
+                    <path d="M1347 653v167" stroke="#736278" stroke-dasharray="3 5" />
+                    <circle cx="1347" cy="653" r="12" fill="#a77caf" opacity=".24" />
+                    <circle cx="1347" cy="653" r="4" fill="#ede0ef" />
+                    <rect x="1271" y="663" width="91" height="79" rx="11" fill="#1e1a23" stroke="#2b2630" />
+                    <text x="1283" y="682" fill="#aaa0b3" font-size="10">12/2026</text>
+                    <text x="1283" y="700" fill="#fff" font-size="14" font-weight="750">$278,40</text>
+                    <text x="1283" y="716" fill="#fff" font-size="10">Sin base</text>
+                    <text x="1283" y="732" fill="#fff" font-size="10">previa</text>
+                  </g>
+                  <rect x="336" y="259" width="179" height="49" fill="#17141b" />
+                  <path fill="#131116" d="M1073 273h32v29h-32zm154 0h32v29h-32zm-154 129h32v29h-32zm154 0h32v29h-32z" />
+                  <g class="quotes-motion__values">
+                    <text x="340" y="298" class="quotes-motion__total" data-value="278.40">$278,40</text>
+                    <text x="1076" y="296" data-value="1">1</text><text x="1230" y="296" data-value="0">0</text>
+                    <text x="1076" y="425" data-value="0">0</text><text x="1230" y="425" data-value="1">1</text>
+                  </g>
+                </svg>
+                <div class="quotes-motion__login" aria-hidden="true">
+                  <div class="quotes-motion__login-card">
+                    <strong>Cotizaciones</strong>
+                    <div class="quotes-motion__field"><span>Usuario</span><div><b>admin@demo.test</b></div></div>
+                    <div class="quotes-motion__field"><span>Contraseña</span><div><b>••••••••••</b></div></div>
+                    <span class="quotes-motion__submit">Entrar</span>
+                  </div>
+                </div>
+                <button type="button" class="project-motion__replay" title="Replay de Cotizaciones" hidden>Simular acceso</button>
               </figure>
             </div>
             <div class="slide slide--burger" aria-label="Vista previa 2">
-              <figure class="project__media project__media--burger">
+              <figure class="project__media project__media--burger" data-component="BurgerShowcaseMotion">
                 <img
                   src="./burgerstudio/assets/portada-doble.png"
                   alt="Hamburguesa doble del catálogo de BurgerStudio"
@@ -185,6 +231,7 @@
                   loading="lazy"
                   decoding="async"
                 />
+                <button type="button" class="project-motion__replay" aria-label="Repetir ensamblaje de BurgerStudio" hidden>↻ <span>Repetir</span></button>
               </figure>
             </div>
             <div class="slide slide--aura" aria-label="Vista previa 3">
