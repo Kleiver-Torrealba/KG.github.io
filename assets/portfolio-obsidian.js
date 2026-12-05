@@ -2,8 +2,8 @@
 
 const profile = {
   resumeUrl: "",
-  email: "",
-  whatsappNumber: "",
+  email: "kg.studio1904@gmail.com",
+  whatsappNumber: "+584244507834",
   instagramUrl: "",
   linkedinUrl: "",
   // Each certification accepts title, category, area, description, issuer, imageUrl and credentialUrl.
