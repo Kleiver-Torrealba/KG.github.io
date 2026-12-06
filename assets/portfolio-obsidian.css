@@ -353,8 +353,6 @@ h2 em {
   min-height: 490px;
   display: grid;
   justify-items: center;
-  overflow: hidden;
-  overflow: clip;
 }
 .credential-stage::before {
   content: "";

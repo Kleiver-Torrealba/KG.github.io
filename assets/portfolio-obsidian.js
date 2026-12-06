@@ -229,23 +229,53 @@ function carousel() {
 
 function pendulum() {
   const rig = select(".credential-rig"),
-    badge = select(".credential");
+    badge = select(".credential"),
+    stage = rig.parentElement;
+  const dragLimit = 25;
   let angle = 7,
     speed = 0,
     previous = 0,
     frame = 0,
     drag = null,
     nudge = 0,
-    visible = true;
+    visible = true,
+    minAngle = -90,
+    maxAngle = 90;
+
+  function measureSwing() {
+    const halfWidth = rig.offsetWidth / 2;
+    const height = rig.offsetHeight;
+    const pivot = stage.getBoundingClientRect().left + rig.offsetLeft + halfWidth;
+    const viewportWidth = document.documentElement.clientWidth;
+    const radius = Math.hypot(halfWidth, height);
+    if (!radius) return;
+
+    // The outer corner projects halfWidth * cos(angle) + height * sin(angle).
+    const cornerAngle = Math.atan2(halfWidth, height);
+    const edgePadding = 4;
+    const fit = (space) => {
+      const reach = Math.min(1, Math.max(0, space / radius));
+      return Math.max(0, (Math.asin(reach) - cornerAngle) * (180 / Math.PI));
+    };
+    minAngle = -fit(viewportWidth - pivot - edgePadding);
+    maxAngle = fit(pivot - edgePadding);
+  }
+
+  function withinViewport(value) {
+    return Math.max(minAngle, Math.min(maxAngle, value));
+  }
+
   function step(now) {
     const dt = previous ? Math.min(0.032, (now - previous) / 1000) : 0.016;
     previous = now;
     if (!drag) {
       const target = 6 + Math.sin(now / 850) * 4 + nudge;
       speed += ((target - angle) * 12 - speed * 3.5) * dt;
-      angle += speed * dt;
       nudge *= Math.exp(-dt * 2.5);
     }
+    const next = angle + (drag ? 0 : speed * dt);
+    angle = withinViewport(next);
+    if (angle !== next) speed = 0;
     rig.style.transform = "rotate(" + angle + "deg)";
     frame = requestAnimationFrame(step);
   }
@@ -261,7 +291,7 @@ function pendulum() {
   }
   badge.addEventListener("pointerdown", (event) => {
     if (reduce.matches || !event.isPrimary || event.button !== 0) return;
-    const top = rig.parentElement.getBoundingClientRect();
+    const top = stage.getBoundingClientRect();
     drag = {
       id: event.pointerId,
       x: event.clientX,
@@ -273,13 +303,8 @@ function pendulum() {
   });
   badge.addEventListener("pointermove", (event) => {
     if (!drag || event.pointerId !== drag.id) return;
-    const next = Math.max(
-      -25,
-      Math.min(
-        25,
-        drag.angle - ((event.clientX - drag.x) * 65) / drag.distance,
-      ),
-    );
+    const wanted = drag.angle - ((event.clientX - drag.x) * 65) / drag.distance;
+    const next = withinViewport(Math.max(-dragLimit, Math.min(dragLimit, wanted)));
     speed = Math.max(
       -175,
       Math.min(
@@ -299,9 +324,14 @@ function pendulum() {
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     sync();
-  }).observe(rig.parentElement);
+  }).observe(stage);
+  const resize = new ResizeObserver(measureSwing);
+  resize.observe(rig);
+  resize.observe(stage);
+  window.addEventListener("resize", measureSwing);
   reduce.addEventListener("change", sync);
   document.addEventListener("visibilitychange", sync);
+  measureSwing();
   sync();
 }
 
