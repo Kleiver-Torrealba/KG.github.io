@@ -1,0 +1,165 @@
+/* Hallmark · genre: editorial · theme: brand · redesign: restyle · hero: kept */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R5 V3 · weakest: V, use the original ingredient stack as the only visual focus */
+.hero {
+  --hero-run: clamp(245px, 54svh, 500px);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.hero::after {
+  display: block;
+  block-size: var(--hero-run);
+  content: "";
+}
+
+.hero-sticky {
+  position: sticky;
+  inset-block-start: var(--masthead-size);
+  display: grid;
+  align-items: center;
+  min-block-size: calc(100svh - var(--masthead-size));
+  background: var(--bg);
+  color: var(--text);
+}
+
+.hero-sticky::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  opacity: .041;
+  background-image: url("assets/grano.png");
+}
+
+.hero-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  justify-items: start;
+  gap: .95rem;
+  padding-block: clamp(1.2rem, 3.8svh, 2.9rem) 2.6rem;
+}
+
+.hero-copy { min-width: 0; }
+.hero-copy :is(.hero-description, .actions) { position: relative; z-index: 3; }
+.hero-description { max-width: 48ch; color: var(--muted); }
+
+.hero h1 {
+  margin-block: 0 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 9vw, 3.7rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.045em;
+}
+
+.hero-title-line { display: block; }
+.hero-word-slot { display: inline-block; position: relative; z-index: 1; max-inline-size: 100%; overflow-wrap: normal; }
+.hero-word-slot > span { display: block; transform-origin: center; }
+.hero-copy .actions { margin-top: 1.05rem; }
+.hero-copy .button { white-space: normal; }
+
+.hero-stage {
+  position: relative;
+  z-index: 2;
+  justify-self: center;
+  width: min(100%, clamp(205px, 44svh, 348px));
+  aspect-ratio: 640 / 722;
+  container-type: inline-size;
+  pointer-events: none;
+}
+
+.hero-layer {
+  position: absolute;
+  inset-inline: 4%;
+  inset-block-start: calc(var(--assembly-top) + var(--seat, 0px));
+  z-index: var(--depth);
+}
+
+.hero-stack {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  transform-origin: center 85%;
+}
+
+.hero-stack[data-settled] { animation: burger-settle 3.6s ease-in-out infinite; }
+
+@keyframes burger-settle {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(.995); }
+}
+
+.hero-stack .hero-layer {
+  /* Add the overlap to the drop so the open artwork stays in its original position. */
+  transform: translateY(calc(-1 * (min(40px, 10cqw) + var(--extra-lift) + var(--seat))));
+  transform-origin: center var(--contact-edge);
+}
+
+.hero-layer img { width: 100%; height: auto; }
+.hero-stack img { filter: drop-shadow(0 3px 2px var(--contact-shadow)); }
+
+/* Seat successive painted edges inside the layer below, including on narrow screens. */
+.bun-base { --depth: 1; --assembly-top: 83.52%; }
+.patties  { --depth: 2; --assembly-top: 65.42%; --seat: max(5.5px, 1.75cqw); --extra-lift: 0px; --contact-edge: 88%; }
+.cheddar  { --depth: 3; --assembly-top: 58.67%; --seat: max(11px, 2.8cqw); --extra-lift: 5cqw; --contact-edge: 67%; }
+.tomato   { --depth: 4; --assembly-top: 50.39%; --seat: max(16.5px, 3.9cqw); --extra-lift: 9cqw; --contact-edge: 80%; }
+.lettuce  { --depth: 5; --assembly-top: 42.11%; --seat: max(22px, 4.7cqw); --extra-lift: 13cqw; --contact-edge: 93%; }
+.bun-top  { --depth: 6; --assembly-top: 23.12%; --seat: max(27.5px, 5.9cqw); --extra-lift: 16cqw; --contact-edge: 92%; }
+
+.hero-scroll-hint {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  inset: auto 0 .85rem;
+  width: max-content;
+  margin-inline: auto;
+  color: var(--muted);
+  font-size: .76rem;
+  pointer-events: none;
+}
+
+.hero-scroll-hint svg { width: 1rem; color: var(--amber); }
+
+@media (min-width: 720px), (min-width: 600px) and (orientation: landscape) {
+  .hero-grid { grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr); gap: var(--grid-gap); padding-block: 1.7rem 2.5rem; }
+  .hero h1 { font-size: clamp(2.35rem, 5.45vw, 5rem); }
+  .hero-stage { width: min(100%, 600px, max(185px, calc((100svh - var(--masthead-size) - 5rem) * .88))); }
+}
+
+@media (max-width: 509px) {
+  .hero-copy .actions { gap: .42rem; }
+  .hero-copy .button { gap: .42rem; padding-inline: .55rem; font-size: .8rem; }
+  .hero-copy .button svg { width: 1rem; height: 1rem; }
+  .qr-button-tail { display: none; }
+}
+
+@media (max-height: 650px) and (max-width: 719px) and (orientation: portrait) {
+  .hero-grid { gap: .4rem; padding-block: .9rem 1.4rem; }
+  .hero h1 { margin-block: 0 .55rem; font-size: clamp(1.7rem, 8.6vw, 3rem); }
+  .hero-description { font-size: .88rem; line-height: 1.4; }
+  .hero-copy .actions { margin-top: .65rem; }
+  .hero-stage { width: min(100%, max(155px, calc((100svh - var(--masthead-size) - 246px) * .93))); }
+  .hero-scroll-hint { inset-block-end: .4rem; }
+}
+
+@media (max-height: 520px) and (min-width: 600px) and (orientation: landscape) {
+  .hero-grid { padding-block: .7rem 1.25rem; }
+  .hero h1 { margin-block: 0 .6rem; font-size: clamp(1.8rem, 5.2vw, 3rem); }
+  .hero-description { font-size: .85rem; }
+  .hero-copy .actions { margin-top: .65rem; }
+  .hero-stage { width: min(100%, max(140px, calc((100svh - var(--masthead-size) - 2.65rem) * .88))); }
+  .hero-scroll-hint { inset-block-end: .35rem; }
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .hero::after, .hero-scroll-hint { display: none; }
+  .hero-sticky { position: relative; inset-block-start: auto; min-block-size: auto; }
+  .hero-stack .hero-layer { transform: none; }
+  .hero-stack[data-settled] { animation: none; }
+}
